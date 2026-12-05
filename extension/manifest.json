@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "DSH Remote · 远控被控端",
+  "version": "0.1.0",
+  "description": "在侧边栏一键开启远控，用 Chrome 调试协议让网页端操控本机浏览器。反向连接，支持代理环境。",
+  "permissions": [
+    "debugger",
+    "tabs",
+    "sidePanel",
+    "storage",
+    "history",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel.html"
+  },
+  "action": {
+    "default_title": "打开 DSH Remote 侧边栏",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

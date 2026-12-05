@@ -1,0 +1,12 @@
+{
+  "name": "dsh-remote-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:worker": "cd cloudflare && npm install && npm run typecheck",
+    "check:plugin": "cd dsh-plugin && npm install && npx tsc --noEmit",
+    "build:worker": "cd cloudflare && npx wrangler deploy --dry-run --outdir dist",
+    "pack:extension": "cd extension && zip -r ../dsh-remote-extension.zip . -x '*.md' -x 'node_modules/*'"
+  }
+}

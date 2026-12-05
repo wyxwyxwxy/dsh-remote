@@ -1,0 +1,49 @@
+name: Deploy DSH Remote Relay
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        working-directory: ./cloudflare
+        run: npm install
+
+      - name: Deploy Worker + Durable Object
+        working-directory: ./cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          echo "${{ secrets.JWT_SECRET }}" | npx wrangler secret put JWT_SECRET
+          npx wrangler deploy 2>&1 | tee deploy.log
+          echo "DEPLOY_URL=$(grep -oE 'https://[^ ]+\.workers\.dev' deploy.log | head -1)" >> $GITHUB_ENV
+
+      - name: Save deployed URL
+        run: |
+          echo "已部署地址: ${DEPLOY_URL}"
+          echo "${DEPLOY_URL}" > RELAY_URL.txt
+          gh api repos/${{ github.repository }}/variables/RELAY_URL \
+            -X PUT -f value="${DEPLOY_URL}" || true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Health check
+        run: |
+          echo "检查部署健康检查端点:"
+          curl -sS --max-time 15 "${DEPLOY_URL}/api/health" || true

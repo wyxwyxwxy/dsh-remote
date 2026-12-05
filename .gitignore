@@ -1,0 +1,12 @@
+node_modules/
+.typecheck/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+dist/
+build/
+*.spec
+agent/dist/
+agent/build/
+RELAY_URL.txt

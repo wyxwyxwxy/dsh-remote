@@ -1,0 +1,87 @@
+:root {
+  --bg: #0b0d12;
+  --panel: #14171f;
+  --panel-2: #1c2029;
+  --line: #272c38;
+  --text: #e6e9ef;
+  --muted: #8b93a3;
+  --accent: #5b8cff;
+  --accent-hover: #6f9bff;
+  --danger: #ff6b6b;
+  --ok: #35c48a;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; overflow: hidden; }
+.hidden { display: none !important; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.btn { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 13px; transition: background .15s, border-color .15s; }
+.btn:hover { background: #2a2f39; border-color: #3a4150; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-ghost { background: transparent; }
+.btn-block { width: 100%; }
+.btn-row { display: flex; gap: 8px; margin-top: 10px; }
+.btn-row .btn { flex: 1; }
+.icon-btn { background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 16px; }
+
+/* ---------- 登录 ---------- */
+.login-view { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; background: radial-gradient(1200px 600px at 50% -10%, #1b2540 0%, var(--bg) 60%); }
+.login-card { width: 400px; max-width: 92vw; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 34px; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+.brand { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.brand h1 { margin: 0; font-size: 23px; }
+.brand p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.brand-mark { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 12px; background: linear-gradient(135deg, #5b8cff, #7a5bff); display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #fff; }
+.brand-mark.small { width: 26px; height: 26px; flex-basis: 26px; border-radius: 7px; font-size: 9px; }
+#login-form label { display: block; margin: 14px 0 6px; color: var(--muted); font-size: 13px; }
+#login-form input { width: 100%; padding: 11px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-size: 14px; }
+#login-form input:focus { outline: none; border-color: var(--accent); }
+#login-btn { margin-top: 22px; padding: 12px; }
+.error-msg { color: var(--danger); min-height: 18px; margin: 10px 0 0; font-size: 13px; }
+.login-foot { margin-top: 20px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.login-foot .dot { margin: 0 6px; }
+.login-bg-note { color: #5c6472; font-size: 12px; }
+
+/* ---------- 控制台 ---------- */
+.app-view { height: 100vh; display: flex; flex-direction: column; }
+.topbar { height: 54px; flex: 0 0 54px; display: flex; align-items: center; padding: 0 16px; gap: 16px; background: var(--panel); border-bottom: 1px solid var(--line); z-index: 10; }
+.topbar-brand { font-weight: 700; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.topbar-status { display: flex; align-items: center; gap: 10px; flex: 1; }
+.topbar-actions { display: flex; gap: 8px; }
+.chip { background: var(--panel-2); border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.chip.perf { font-variant-numeric: tabular-nums; }
+.status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.status-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
+.status-pill.online { color: var(--ok); }
+.status-pill.online i { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+
+.desktop-stage { flex: 1; min-height: 0; position: relative; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.screen-canvas { max-width: 100%; max-height: 100%; object-fit: contain; cursor: none; }
+.screen-placeholder { text-align: center; color: var(--muted); }
+.screen-placeholder .ph-icon { font-size: 64px; opacity: .5; }
+.screen-placeholder p { margin: 8px 0; }
+.ph-sub { font-size: 12px; opacity: .7; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.6); color: #fff; font-size: 16px; z-index: 5; }
+
+.statusbar { height: 30px; flex: 0 0 30px; display: flex; align-items: center; gap: 16px; padding: 0 14px; background: var(--panel); border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.statusbar .spacer { flex: 1; }
+
+/* ---------- 抽屉 ---------- */
+.settings-panel, .clipboard-panel { position: absolute; top: 54px; right: 0; width: 300px; background: var(--panel); border: 1px solid var(--line); border-radius: 0 0 0 12px; padding: 18px; z-index: 20; box-shadow: -8px 8px 30px rgba(0,0,0,.5); }
+.sp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.sp-head strong { font-size: 14px; }
+.sp-row { margin-bottom: 14px; }
+.sp-row label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+.sp-row input[type=range] { width: 100%; }
+.sp-row select { width: 100%; padding: 7px; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 7px; }
+.hint { color: var(--muted); font-size: 11px; line-height: 1.5; margin-top: 12px; }
+.clipboard-panel textarea { width: 100%; padding: 8px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px; color: var(--text); resize: vertical; }
+
+/* ---------- 全屏时隐藏顶栏/底栏（可切换） ---------- */
+.app-view.fullscreen-mode .topbar, .app-view.fullscreen-mode .statusbar { display: none; }
+.app-view.fullscreen-mode .desktop-stage { flex: 1; }
+
+.toast { position: fixed; bottom: 44px; left: 50%; transform: translateX(-50%); background: #2a2f39; color: var(--text); padding: 10px 18px; border-radius: 8px; border: 1px solid var(--line); z-index: 100; box-shadow: 0 8px 24px rgba(0,0,0,.4); font-size: 13px; }

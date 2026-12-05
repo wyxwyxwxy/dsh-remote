@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSH Remote</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="head">
+    <div class="logo">DSH</div>
+    <div>
+      <div class="title">DSH Remote</div>
+      <div class="subtitle">被控端 · 反向连接</div>
+    </div>
+  </div>
+
+  <!-- 中继地址配置 -->
+  <div class="section">
+    <label class="label">中继服务地址</label>
+    <div class="row">
+      <input id="server-url" type="text" placeholder="https://your-worker.workers.dev" spellcheck="false" />
+      <button id="btn-save-server" class="btn btn-mini">保存</button>
+    </div>
+    <div id="server-hint" class="hint">部署 Cloudflare Worker 后，把生成的域名填到这里。</div>
+  </div>
+
+  <!-- 开关 -->
+  <div class="section switch-section">
+    <div>
+      <div class="label">远控开关</div>
+      <div class="hint">关闭后控制端将无法操作本机</div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="toggle" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <!-- 状态 -->
+  <div class="section">
+    <div class="status-line"><span>中继连接</span><span id="ws-state" class="badge off">未连接</span></div>
+    <div class="status-line"><span>控制端</span><span id="peer-state" class="badge off">离线</span></div>
+  </div>
+
+  <!-- 凭证 -->
+  <div id="cred-card" class="section cred-card hidden">
+    <div class="label">用这组凭证在网页登录</div>
+    <div class="cred-row">
+      <span class="cred-key">用户名</span>
+      <span id="cred-user" class="cred-val">-</span>
+      <button class="copy-btn" data-copy="cred-user">复制</button>
+    </div>
+    <div class="cred-row">
+      <span class="cred-key">密码</span>
+      <span id="cred-pass" class="cred-val">-</span>
+      <button class="copy-btn" data-copy="cred-pass">复制</button>
+    </div>
+    <div class="cred-actions">
+      <button id="btn-open-web" class="btn btn-primary">打开远控网页</button>
+      <button id="btn-reset" class="btn btn-danger">重置凭证</button>
+    </div>
+  </div>
+
+  <div class="section tips">
+    <div class="label">使用说明</div>
+    <ol>
+      <li>先填好中继地址并保存。</li>
+      <li>打开远控开关，生成用户名密码。</li>
+      <li>在远控网页登录，即可操控本机浏览器。</li>
+    </ol>
+    <p class="hint">采用反向连接，开启系统代理也不影响使用。</p>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

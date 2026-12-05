@@ -1,0 +1,22 @@
+name = "dsh-remote-relay"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 控制端静态网页目录
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Durable Object：每个房间一个实例，负责凭证存储与 WS 中转
+[[durable_objects.bindings]]
+name = "RELAY"
+class_name = "RelayRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RelayRoom"]
+
+# JWT/HMAC 签名密钥通过 secret 设置：
+#   wrangler secret put JWT_SECRET
+# 本地开发时代码会回退到一个开发用默认值。

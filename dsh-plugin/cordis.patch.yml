@@ -1,0 +1,8 @@
+# DSH Remote 宿主插件的配置层
+# 安装后由 loader 插入 profile 的 cordis 组合
+- insert:
+    - id: dsh-remote
+      name: '@dsh-remote/host-plugin'
+      config:
+        serverUrl: ''
+        autoReconnect: true

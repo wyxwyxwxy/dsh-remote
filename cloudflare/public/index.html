@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSH Remote · 云桌面</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- ============ 登录视图 ============ -->
+  <section id="login-view" class="login-view">
+    <div class="login-card">
+      <div class="brand">
+        <div class="brand-mark">DSH</div>
+        <div>
+          <h1>DSH Remote</h1>
+          <p>你的云桌面 · 随时随地操控电脑</p>
+        </div>
+      </div>
+      <form id="login-form" autocomplete="off">
+        <label for="username">用户名</label>
+        <input id="username" name="username" type="text" placeholder="dsh-xxxxxxxx" required spellcheck="false" />
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" placeholder="输入 Agent 显示的密码" required />
+        <button type="submit" id="login-btn" class="btn btn-primary btn-block">连接云桌面</button>
+      </form>
+      <p id="login-error" class="error-msg"></p>
+      <div class="login-foot">
+        <a href="./install.html">如何在电脑上安装 Agent？</a>
+        <span class="dot">·</span>
+        <span>凭证在电脑 Agent 窗口中显示</span>
+      </div>
+    </div>
+    <div class="login-bg-note">全屏桌面 · 系统级键鼠 · 自适应画质 · 代理/VPN 环境可用</div>
+  </section>
+
+  <!-- ============ 桌面控制台 ============ -->
+  <section id="app-view" class="app-view hidden">
+    <header class="topbar" id="topbar">
+      <div class="topbar-brand"><span class="brand-mark small">DSH</span> 云桌面</div>
+      <div class="topbar-status">
+        <span id="room-label" class="chip">房间: -</span>
+        <span id="agent-status" class="status-pill offline"><i></i> 电脑离线</span>
+        <span id="perf-info" class="chip perf">-- fps · -- ms</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-screenshot" class="btn btn-ghost" title="刷新画面">↻ 刷新</button>
+        <button id="btn-settings" class="btn btn-ghost" title="画质设置">⚙ 画质</button>
+        <button id="btn-clipboard" class="btn btn-ghost" title="剪贴板">⎘ 剪贴板</button>
+        <button id="btn-fullscreen" class="btn btn-primary" title="全屏 (F11)">⛶ 全屏</button>
+        <button id="btn-logout" class="btn btn-ghost">退出</button>
+      </div>
+    </header>
+
+    <!-- 设置抽屉 -->
+    <div id="settings-panel" class="settings-panel hidden">
+      <div class="sp-head"><strong>画质与帧率</strong><button id="btn-close-settings" class="icon-btn">✕</button></div>
+      <div class="sp-row">
+        <label>模式</label>
+        <select id="sel-mode">
+          <option value="adaptive">自适应（推荐）</option>
+          <option value="quality">清晰度优先</option>
+          <option value="smooth">流畅度优先</option>
+        </select>
+      </div>
+      <div class="sp-row"><label>JPEG 质量 <span id="val-quality">70</span></label><input type="range" id="rng-quality" min="40" max="85" value="70" /></div>
+      <div class="sp-row"><label>目标帧率 <span id="val-fps">20</span></label><input type="range" id="rng-fps" min="5" max="30" value="20" /></div>
+      <div class="sp-row"><label>分辨率 <span id="val-scale">100%</span></label><input type="range" id="rng-scale" min="50" max="100" step="10" value="100" /></div>
+      <button id="btn-apply-settings" class="btn btn-primary btn-block">应用设置</button>
+      <p class="hint">自适应模式会根据网络与电脑负载自动调节，开梯子/VPN 时也能流畅运行。</p>
+    </div>
+
+    <!-- 剪贴板抽屉 -->
+    <div id="clipboard-panel" class="clipboard-panel hidden">
+      <div class="sp-head"><strong>剪贴板同步</strong><button id="btn-close-clipboard" class="icon-btn">✕</button></div>
+      <textarea id="clipboard-text" rows="6" placeholder="在此输入文字，发送到电脑剪贴板"></textarea>
+      <div class="btn-row">
+        <button id="btn-clip-send" class="btn btn-primary">发送到电脑</button>
+        <button id="btn-clip-get" class="btn">读取电脑剪贴板</button>
+      </div>
+    </div>
+
+    <!-- 桌面画面 -->
+    <main class="desktop-stage" id="desktop-stage">
+      <canvas id="screen-canvas" class="screen-canvas hidden"></canvas>
+      <div id="screen-placeholder" class="screen-placeholder">
+        <div class="ph-icon">🖥️</div>
+        <p>等待电脑连接...</p>
+        <p class="ph-sub">在电脑上运行 Agent，用显示的用户名密码登录</p>
+      </div>
+      <div id="connecting-overlay" class="overlay hidden">正在连接云桌面...</div>
+    </main>
+
+    <!-- 底部状态栏 -->
+    <footer class="statusbar">
+      <span id="resolution-info">分辨率: -</span>
+      <span id="cursor-info">坐标: -</span>
+      <span class="spacer"></span>
+      <span id="input-hint">点击画面操作电脑 · 按 Esc 释放鼠标</span>
+    </footer>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./desktop.js"></script>
+</body>
+</html>

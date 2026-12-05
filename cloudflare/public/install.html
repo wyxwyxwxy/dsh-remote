@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安装 Agent 到电脑 · DSH Remote</title>
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .doc { max-width: 820px; margin: 0 auto; padding: 48px 24px; line-height: 1.8; }
+    .doc h1 { font-size: 28px; }
+    .doc h2 { margin-top: 36px; font-size: 19px; border-left: 3px solid var(--accent); padding-left: 12px; }
+    .doc ol, .doc ul { padding-left: 22px; }
+    .doc li { margin: 8px 0; }
+    .doc code { background: var(--panel-2); padding: 2px 7px; border-radius: 5px; font-size: 13px; }
+    .doc .callout { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin: 20px 0; }
+    .back { display: inline-block; margin-bottom: 20px; }
+    .doc .step-num { display: inline-grid; place-items: center; width: 24px; height: 24px; background: var(--accent); color: #fff; border-radius: 50%; font-size: 12px; margin-right: 6px; }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <a href="./" class="back">← 返回登录</a>
+    <h1>把云桌面 Agent 安装到电脑</h1>
+    <p>在这台电脑上装一个轻量 Agent（单文件 exe，约几十 MB），即可获得<strong>全屏桌面远控</strong>体验：看得到整个桌面、能操作任意软件、键鼠可用、画质自适应。</p>
+
+    <div class="callout">
+      <strong>为什么不是浏览器插件？</strong><br />
+      浏览器扩展运行在沙箱里，只能截网页、只能在页面内操作，做不到完整桌面和任意软件控制。要接近无影云电脑的体验，必须有一个有桌面权限的本地程序。这就是这个 Agent。
+    </div>
+
+    <h2>安装步骤</h2>
+    <ol>
+      <li><span class="step-num">1</span>从 GitHub 仓库的 <code>Releases</code> 下载 <code>DSHRemote-Agent.exe</code>。</li>
+      <li><span class="step-num">2</span>双击运行。首次运行 Windows 可能提示「未知发布者」，点「仍要运行」即可（开源程序，源码可查）。</li>
+      <li><span class="step-num">3</span>控制台窗口会显示一组<strong>用户名</strong>和<strong>密码</strong>，并提示连接状态。</li>
+      <li><span class="step-num">4</span>在本网站登录页输入这组用户名密码，即可进入云桌面。</li>
+      <li><span class="step-num">5</span>点「⛶ 全屏」获得完整桌面体验；按 <code>F11</code> 也可全屏。</li>
+    </ol>
+
+    <h2>凭证在哪看</h2>
+    <ul>
+      <li>Agent 控制台窗口直接显示。</li>
+      <li>或查看文件 <code>%APPDATA%\DSHRemote\config.json</code> 中的 <code>username</code> 与 <code>password</code>。</li>
+    </ul>
+
+    <h2>画质与网络</h2>
+    <p>默认「自适应」模式会根据网络和电脑负载自动调节画质、帧率与分辨率，保证流畅。也可在「⚙ 画质」里手动切换清晰度优先或流畅度优先。</p>
+    <p>采用<strong>反向连接</strong>：Agent 主动连 Cloudflare，无需电脑开放端口。即使电脑开了系统代理、VPN 或梯子，只要能上网就能远控；开梯子访问 Cloudflare 通常更快。</p>
+
+    <h2>安全提示</h2>
+    <ul>
+      <li>用户名密码随机生成，勿泄露给他人。</li>
+      <li>关闭 Agent 窗口即停止远控，控制端立刻失去连接。</li>
+      <li>如需更换凭证，删除 <code>config.json</code> 后重启 Agent 即可。</li>
+    </ul>
+  </div>
+</body>
+</html>

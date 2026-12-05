@@ -1,0 +1,26 @@
+{
+  "name": "@dsh-remote/host-plugin",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "DSH Remote 宿主插件：在 DSH 会话中管理远控房间，并把远控能力注册为模型工具。",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "pnpm build"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT"
+}

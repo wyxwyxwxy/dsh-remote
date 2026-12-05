@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>dsh-minimal-ui · 离线预览</title>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<style>
+  html,body{margin:0;height:100%;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#e9ecf1;color:#1f2430}
+  body[data-ds-dark-theme]{background:#0b0d12}
+  .preview-bar{height:36px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#111827;color:#cbd5e1;font-size:12px}
+  .preview-bar b{color:#fff}
+  .preview-bar .tag{margin-left:auto;background:#1f2937;padding:3px 10px;border-radius:12px}
+  #mount{height:calc(100% - 36px)}
+  .loading{padding:40px;text-align:center;color:#64748b}
+</style>
+</head>
+<body>
+<div class="preview-bar">
+  <b>dsh-minimal-ui</b> 离线渲染预览
+  <span class="tag">模拟 DSH ctx / slots · 假数据</span>
+</div>
+<div id="mount"><div class="loading">正在加载 React 与插件...</div></div>
+
+<script type="module">
+// 等待 React（CDN 可能不可用，给出降级提示）
+const waitReact = () => new Promise((resolve) => {
+  let n = 0
+  const t = setInterval(() => {
+    n++
+    if (window.React && window.ReactDOM) { clearInterval(t); resolve(true) }
+    else if (n > 60) { clearInterval(t); resolve(false) }
+  }, 100)
+})
+
+const ok = await waitReact()
+const mount = document.getElementById('mount')
+if (!ok) {
+  mount.innerHTML = '<div class="loading">无法加载 React CDN（离线环境）。<br>联网后刷新即可预览，插件本身不依赖此页。</div>'
+} else {
+  // 把 React 暴露给插件
+  window.DSH_REACT = {
+    createElement: React.createElement,
+    useState: React.useState,
+    useEffect: React.useEffect,
+    useCallback: React.useCallback,
+    useMemo: React.useMemo,
+    useRef: React.useRef,
+  }
+
+  // 模拟 DSH 的 ctx.get 服务（假数据）
+  const sessions = [
+    { id: 's1', title: '重构支付模块', status: 'running', updatedAt: Date.now() - 1000*60*5, cwd: '~/projects/pay' },
+    { id: 's2', title: '修复登录 bug', status: 'idle', updatedAt: Date.now() - 1000*60*60*3, cwd: '~/projects/web' },
+    { id: 's3', title: '写季度报告', status: 'idle', updatedAt: Date.now() - 1000*60*60*26, cwd: '~/docs' },
+  ]
+  const services = {
+    sessions: {
+      list: async () => sessions,
+      trajectory: async () => [
+        { type: 'tool', summary: '读取 src/pay/checkout.ts', ts: Date.now()-1000*60*4 },
+        { type: 'edit', summary: '修改 checkout.ts：增加重试逻辑', ts: Date.now()-1000*60*3 },
+        { type: 'tool', summary: '运行 pnpm test', ts: Date.now()-1000*60*2 },
+        { type: 'text', summary: '已修复并发扣款问题，测试通过', ts: Date.now()-1000*60 },
+      ],
+    },
+    models: { list: async () => [
+      { id: 'deepseek-chat', name: 'DeepSeek Chat', provider: 'deepseek', enabled: true },
+      { id: 'deepseek-coder', name: 'DeepSeek Coder', provider: 'deepseek', enabled: true },
+      { id: 'gpt-4o', name: 'GPT-4o (自定义)', provider: 'openai-compatible', enabled: false },
+    ]},
+    pluginInventory: { list: async () => [
+      { id: 'browser-control', name: 'Browser Control', version: '1.8.1', enabled: true },
+      { id: 'github-hub', name: 'GitHub Hub', version: '0.3.0', enabled: true },
+      { id: 'minimal-ui', name: 'Minimal UI', version: '0.1.0', enabled: true },
+      { id: 'code-review', name: 'Code Review', version: '0.2.1', enabled: false },
+    ]},
+    skills: { list: async () => [
+      { id: 'dsh-code-review', name: 'dsh-code-review', description: '按仓库规范审查代码' },
+      { id: 'dsh-doc-standards', name: 'dsh-doc-standards', description: '整理文档结构' },
+      { id: 'dsh-find-simplifications', name: 'dsh-find-simplifications', description: '寻找可简化代码' },
+    ]},
+    remote: {},
+  }
+
+  // 模拟 slots：收集注册的组件
+  const registry = { main: [], 'sidebar.panellist': [] }
+  const ctx = {
+    get: (name) => services[name] || null,
+    slots: {
+      inject: (slot, factory) => {
+        const entry = factory()
+        registry[slot] = registry[slot] || []
+        registry[slot].push(entry)
+        return () => {}
+      },
+      register: (meta, component) => ({ meta, component }),
+    },
+  }
+
+  // 动态 import 插件 client 模块
+  const mod = await import('../lib/client.js')
+  mod.apply(ctx)
+
+  // 渲染 main 面板
+  mount.innerHTML = ''
+  const mainEntry = registry.main && registry.main[0]
+  if (mainEntry && mainEntry.component) {
+    ReactDOM.createRoot(mount).render(React.createElement(mainEntry.component))
+  } else {
+    mount.innerHTML = '<div class="loading">插件未注册 main 面板</div>'
+  }
+}
+</script>
+</body>
+</html>
