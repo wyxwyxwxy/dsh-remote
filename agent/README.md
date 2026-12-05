@@ -46,7 +46,7 @@ build.bat
   "username": "dsh-xxxxxxxx",
   "password": "xxxxxxxxxxxxxxxx",
   "agentKey": "...",
-  "endpoints": ["https://你的-worker.workers.dev"],
+  "endpoints": ["https://dsh-remote-relay.relayx-ce79bbac.workers.dev"],
   "quality": 70,
   "fps": 20,
   "scale": 1.0,

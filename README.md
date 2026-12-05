@@ -39,14 +39,25 @@
 | 浏览器扩展 | `extension/` | （保留）轻量浏览器远控模式 |
 | 共享协议 | `shared/` | 协议定义 |
 
-## 部署与使用
+## 已部署
 
-1. **Cloudflare**：`cd cloudflare && npm install && npx wrangler secret put JWT_SECRET && npx wrangler deploy` → 得到 Worker 域名。多端点见 `deploy-multiregion.sh`。
-2. **Agent**：把 Worker 域名填入 `agent/src/config.py` 的 `DEFAULT_ENDPOINTS`，在 Windows 上跑 `build.bat` 打包，双击 exe，得到用户名密码。
-3. **使用**：在部署的网页输入用户名密码登录，即可全屏远控。
-4. **GitHub**：代码已按模块组织，可直接推送。
+- **远控网页**：https://dsh-remote-relay.relayx-ce79bbac.workers.dev
+- **GitHub 仓库**：https://github.com/wyxwyxwxy/dsh-remote
+- **Agent 下载**：https://github.com/wyxwyxwxy/dsh-remote/releases/latest
+- 部署由 `.github/workflows/deploy.yml` 自动完成（push 到 main 即重新部署）；凭证存于仓库 Secrets，不进代码。
 
-> Cloudflare API Token / 账户、GitHub 密钥由用户提供后执行部署与推送。
+## 使用（3 步）
+
+1. 打开上面的 **Agent 下载**链接，下载 `DSHRemote-Agent.exe` 到被控电脑，双击运行。
+2. 控制台会显示一组**用户名 / 密码**。
+3. 在任意设备的浏览器打开 **远控网页**，输入用户名密码登录 → 点「⛶ 全屏」即可远控。
+
+## 自己重新部署 / 二次开发
+
+1. **中继**：Fork 本仓库，在 Settings → Secrets and variables → Actions 里配置 `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`JWT_SECRET`，push 到 main 会自动部署；或本地 `cd cloudflare && npm install && npx wrangler secret put JWT_SECRET && npx wrangler deploy`。
+2. **Agent 端点**：改 `agent/src/config.py` 的 `DEFAULT_ENDPOINTS`（或设环境变量 `DSH_RELAY_ENDPOINTS`，逗号分隔多端点）；在 Windows 上跑 `build.bat` 打包 exe。多区域见 `cloudflare/deploy-multiregion.sh`。
+3. **桌面 Agent Release**：push `v*` 标签或在 Actions 手动触发 `Build & Release Agent`，由 GitHub 的 Windows 服务器打包 exe 并发布。
+4. **简约 DSH UI 插件**：`dsh plugin --profile web add github:wyxwyxwxy/dsh-remote#path:dsh-minimal-ui`。
 
 ## 安全
 

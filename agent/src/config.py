@@ -10,11 +10,17 @@ from pathlib import Path
 APP_DIR = Path(os.environ.get("APPDATA", str(Path.home()))) / "DSHRemote"
 CONFIG_FILE = APP_DIR / "config.json"
 
-# 内置中继端点（部署后替换为你自己的 Cloudflare Worker 域名）
+# 内置中继端点（已部署到 Cloudflare Workers）
+# 主端点为实际部署地址；备用端点留作多区域扩展，Agent 会并发测速择优连接。
 DEFAULT_ENDPOINTS = [
-    "https://dsh-remote-relay.workers.dev",
-    "https://dsh-remote-relay.pages.dev",
+    "https://dsh-remote-relay.relayx-ce79bbac.workers.dev",
 ]
+
+# 部署时自动生成的环境变量覆盖（便于多区域/自建部署）
+import os as _os
+_env_ep = _os.environ.get("DSH_RELAY_ENDPOINTS")
+if _env_ep:
+    DEFAULT_ENDPOINTS = [e.strip() for e in _env_ep.split(",") if e.strip()]
 
 # 认证盐与哈希（与服务端/控制端一致：SHA256(username:password)）
 def password_hash(username: str, password: str) -> str:
